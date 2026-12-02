@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <title th:text="#{appliance.header.list}">Appliances list</title>
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+<header>
+    <div th:insert="~{menunavy::navy}"></div>
+</header>
+
+<main class="container my-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+            <h2 class="fw-bold mb-4" th:text="#{appliance.header.list}">Appliances list</h2>
+
+            <div class="d-flex flex-column gap-2 mb-4">
+                <div class="p-3 bg-white border rounded" th:each="appliance: ${appliances}">
+                    <form class="store-form row g-2 align-items-center m-0" th:action="@{add-into-order}" method="post">
+                        <input type="hidden" th:value="${ordersId}" th:name="ordersId">
+                        <input type="hidden" th:value="${appliance.id}" th:name="applianceId">
+
+                        <div class="col-md-3 fw-semibold">
+                            <span th:text="${appliance.name}"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="number" min="1" class="form-control"
+                                   th:name="numbers" th:placeholder="#{order.choice.numbers}">
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="form-control"
+                                   th:name="price" th:value="${appliance.price}">
+                        </div>
+                        <div class="col-md-2 d-grid">
+                            <button type="submit" class="btn btn-outline-primary" th:text="#{order.choice.add}"></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <a th:href="@{/orders}" class="btn btn-primary" th:text="#{order.choice.to.orders}"></a>
+        </div>
+    </div>
+</main>
+
+<div th:insert="~{footer::footer}"></div>
+</body>
+</html>

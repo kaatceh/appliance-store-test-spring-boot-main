@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<div th:fragment="navy">
+    <link rel="stylesheet" th:href="@{/css/app-layout.css}">
+    <nav class="navbar navbar-expand-sm bg-primary navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/" th:text="#{shop.name}"></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                    aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item" sec:authorize="hasRole('EMPLOYEE')">
+                        <a class="nav-link" th:href="@{/clients}" th:text="#{clients.menu.name}"></a>
+                    </li>
+                    <li class="nav-item" sec:authorize="hasRole('EMPLOYEE')">
+                        <a class="nav-link" th:href="@{/employees}" th:text="#{employees.menu.name}"></a>
+                    </li>
+                    <li class="nav-item" sec:authorize="hasRole('EMPLOYEE')">
+                        <a class="nav-link" th:href="@{/manufacturers}" th:text="#{manufacturers.menu.name}"></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/appliances}" th:text="#{appliances.menu.name}"></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/orders}" th:text="#{order.menu.name}"></a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="text-white small me-2" sec:authorize="isAuthenticated()" sec:authentication="name"></span>
+                    <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" class="m-0">
+                        <button type="submit" class="btn btn-light btn-sm" th:text="#{auth.logout}"></button>
+                    </form>
+                    <a sec:authorize="isAnonymous()" class="btn btn-light btn-sm" th:href="@{/login}" th:text="#{auth.login}"></a>
+                    <a class="btn btn-outline-light btn-sm" th:href="@{''(lang='en')}">EN</a>
+                    <a class="btn btn-outline-light btn-sm" th:href="@{''(lang='uk')}">UA</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+</div>
+<div th:fragment="line">
+    <link rel="stylesheet" th:href="@{/css/app-layout.css}">
+    <nav class="navbar navbar-expand-sm bg-primary navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Appliance store</a>
+        </div>
+    </nav>
+</div>
+</body>
+</html>

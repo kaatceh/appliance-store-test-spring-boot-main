@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <title th:text="#{error.title}">Error</title>
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+<header>
+    <div th:insert="~{menunavy::navy}"></div>
+</header>
+<main class="container my-auto py-5">
+    <div class="card shadow-sm border-0 mx-auto" style="max-width: 600px;">
+        <div class="card-body p-4 p-md-5 text-center">
+            <div class="display-5 fw-bold text-primary mb-2" th:text="${status} ?: '403'">403</div>
+            <h4 class="fw-semibold mb-3" th:text="#{error.title}"></h4>
+            <p class="text-muted mb-4" th:text="${message} ?: #{error.forbidden}"></p>
+            <a class="btn btn-primary" th:href="@{/}" th:text="#{error.btn.home}"></a>
+        </div>
+    </div>
+</main>
+<footer class="mt-auto py-3 bg-white border-top text-center text-muted small">
+    <span th:text="#{footer.text}"></span>
+</footer>
+</body>
+</html>
